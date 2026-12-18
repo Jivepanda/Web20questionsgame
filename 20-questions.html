@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20 Questions Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="card">
+        <h1> 20 Questions with Jive</h1>
+        <!-- scoreboard: this session only -->
+        <div class="scoreboard">
+            <div class="score">
+                <span class="score-name">Jive</span>
+                <span id="jiveScore" class="score-num">0</span>
+            </div>
+            <span class="score-vs">vs</span>
+            <div class="score">
+                <span class="score-name">You</span>
+                <span id="playerScore" class="score-num">0</span>
+            </div>
+        </div>
+        <div class="stage">
+            <!-- Jive Panda-->
+            <svg id="panda" class="panda" viewBox="0 0 200 200" aria-hidden="true">
+                <!-- ears -->
+                <circle cx="48" cy="48" r="24" style="fill: var(--panda-dark)" />
+                <circle cx="152" cy="48" r="24" style="fill: var(--panda-dark)" />
+                <!-- Head-->
+                <ellipse cx="100" cy="108" rx="78" ry="70"
+                         style="fill: var(--panda-light); stroke: var(--panda-dark)" stroke-width="4" />
+
+                <!-- eye patches: tall ellipses,-->
+                <ellipse cx="68" cy="100" rx="19" ry="26" style="fill: var(--panda-dark)" transform="rotate(30 68 100)" />
+                <ellipse cx="132" cy="100" rx="19" ry="26" style="fill: var(--panda-dark)" transform="rotate(-30 132 100)" />
+
+
+                <!--Normal eyes / eyes open -->
+
+                <g class="eyes-open">
+                    <!-- eye whites -->
+                    <circle cx="70" cy="98" r="9" style="fill: var(--panda-light)" />
+                    <circle cx="130" cy="98" r="9" style="fill: var(--panda-light)" />
+                    <!-- eye puplies -->
+                    <circle class="pupil" cx="70" cy="99" r="5" style="fill: var(--panda-dark)" />
+                    <circle class="pupil" cx="130" cy="99" r="5" style="fill: var(--panda-dark)" />
+                    <!--eyelids-->
+                    <circle class="lid" cx="70" cy="98" r="10" style="fill: var(--panda-dark)" />
+                    <circle class="lid" cx="130" cy="98" r="10" style="fill: var(--panda-dark)" />
+                </g>
+                <!--Happy eyes / eyes ^ ^  -->
+                <g class="eyes-happy" style="stroke: var(--panda-light)" stroke-width="4" fill="none" stroke-linecap="round">
+                    <path d="M61 101 q9 -12 18 0" />
+                    <path d="M121 101 q9 -12 18 0" />
+                </g>
+                <!--Sad eyes  -->
+                <g class="eyes-sad" style="stroke: var(--panda-light)" stroke-width="4" fill="none" stroke-linecap="round">
+                    <path d="M61 95 q9 10 18 0" />
+                    <path d="M121 95 q9 10 18 0" />
+                </g>
+                <!-- nose -->
+                <ellipse cx="100" cy="126" rx="10" ry="7" style="fill: var(--panda-dark)" />
+
+                <!-- Mouth styles -->
+                <path class="mouth-smile" d="M90 138 q10 10 20 0"
+                      style="stroke: var(--panda-dark)" stroke-width="3" fill="none" stroke-linecap="round" />
+                <path class="mouth-sad" d="M90 146 q10 -9 20 0"
+                      style="stroke: var(--panda-dark)" stroke-width="3" fill="none" stroke-linecap="round" />
+                <!-- blushing cheks -->
+                <circle cx="44" cy="132" r="10" style="fill: var(--panda-cheek)" opacity=".7" />
+                <circle cx="156" cy="132" r="10" style="fill: var(--panda-cheek)" opacity=".7" />
+            </svg>
+
+            <!--speech bubble -->
+            <div class="bubble" id="bubble">Think of an animal, food, thing or place…</div>
+        </div>
+        <!--Amswer button -->
+
+        <div class="answers">
+            <button class="yes" data-answer="1">Yes</button>
+            <button data-answer="0.5">Probably</button>
+            <button data-answer="0">Don't know</button>
+            <button data-answer="-0.5">Probably not</button>
+            <button class="no" data-answer="-1">No</button>
+
+        </div>
+        <!-- start button -->
+        <button id="startGame">I've got one, start!</button>
+        <!--Teach form  -->
+        <form id="teachForm" hidden>
+            <input id="teachInput" placeholder="e.g. Penguin" autocomplete="off" />
+            <button type="submit"> Teach Jive</button>
+        </form>
+        <!--play again  -->
+        <button id="playAgain" hidden>Play Again ?</button>
+        <!--progress dots-->
+        <div id="dots"></div>
+        <p id="counter"></p>
+
+        <!--pdebug detasils -->
+        <details>
+            <summary>Peek inside Jive's brain</summary>
+            <pre id="debug"></pre>
+        </details>
+        <!--confeti-->
+        <div id="confetti"></div>
+
+    </div>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+
+</body>
+            </html>

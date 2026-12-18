@@ -1,0 +1,377 @@
+/*Colours and fonts master list */
+:root {
+    --charcoal: #262730;
+    --maroon: #6b0000;
+    --yellow: #ffff00;
+    --teal: #00cbb5;
+    --cyan: #22f0ff;
+    --purple: #a064ff;
+    --magenta: #ee00b9;
+    --violet: #cc00dd;
+    --stone: #d0c4bf;
+    /* page */
+    --background: var(--charcoal);
+    --card: #31323d; 
+    --ink: var(--stone); 
+    --title: var(--yellow); 
+    --shadow: var(--violet); 
+    /* speech bubble */
+    --bubble: var(--cyan);
+    --bubble-text: var(--charcoal);
+    /* buttons */
+    --button: var(--purple); /* Probably / Don't know / Probably not */
+    --button-ink: var(--charcoal); /* text on those buttons */
+    --button-shadow: #6f3fc0; /* darker purple */
+    --button-text: var(--charcoal); /* text on Yes / No / Teach / Play again */
+    --yes: var(--teal);
+    --yes-shadow: #008a7b; 
+    --accent: var(--magenta); /* No, Teach, Play again */
+    --accent-shadow: var(--maroon);
+    --focus: var(--yellow); 
+    /* progress dots */
+    --dot-empty: #4a4b5a;
+    --dot-on: var(--yellow);
+    /* Jive: black and white */
+    --panda-dark: #111111;
+    --panda-light: #ffffff;
+    --panda-cheek: #cfcfcf; 
+    /* fonts */
+    --font-title: Fredoka, sans-serif;
+    --font-body: Nunito, system-ui, sans-serif;
+}
+/*page card*/
+body {
+    font-family: var(--font-body);
+    background: var(--background);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.card {
+    position: relative;
+    overflow: hidden ;
+    background: var(--card);
+    border-radius: 32px;
+    max-width: 640px;
+    width: 92%;
+    margin: 30px auto;
+    padding: 28px;
+    box-shadow: 0 8px 0 var(--shadow);
+}
+
+h1 {
+    font-family: var(--font-title);
+    color: var(--title);
+    font-size: 34px;
+    margin: 0 0 16px;
+    text-align: center;
+}
+/* Jive Panda and Speach bubbles */
+.stage {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 22px;
+    align-items: center;
+}
+
+.bubble {
+    position: relative;
+    background: var(--bubble);
+    color: var(--button-ink);
+    border-radius: 24px;
+    padding: 18px 22px;
+    font-family: var(--font-title);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.25;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+}
+/* bubble trail */
+    .bubble::before {
+        content: "";
+        position: absolute;
+        left: -14px;
+        top: 50%;
+        margin-top: -14px;
+        border: 14px solid transparent;
+        border-right-color: var(--bubble);
+        border-left: 0;
+    }
+/* panda frame */
+.panda {
+    width: 150px;
+    animation: bob 3s ease-in-out infinite;
+}
+@keyframes bob {
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.lid {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: blink 4s infinite;
+}
+
+@keyframes blink {
+    0%, 94%, 100% {
+        transform: scaleY(0);
+    }
+
+    97% {
+        transform: scaleY(1);
+    }
+}
+
+.pupil {
+    transition: transform .3s;
+}
+/* animate the face */
+.eyes-happy, .eyes-sad, .mouth-sad {
+    display: none;
+}
+
+.panda.happy .eyes-open, .panda.sad .eyes-open {
+    display: none;
+}
+
+.panda.happy .eyes-happy {
+    display: block;
+}
+
+.panda.sad .eyes-sad {
+    display: block;
+}
+
+.panda.sad .mouth-smile {
+    display: none;
+}
+
+.panda.sad .mouth-sad {
+    display: block;
+}
+
+.panda.thinking .pupil {
+    transform: translate(3px, -3px);
+}
+
+/*buttons */
+button {
+    font-family: var(--font-title);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--button-ink);
+    background: var(--button);
+    border: none;
+    border-radius: 999px;
+    padding: 12px 20px;
+    min-height: 46px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--shadow);
+    transition: transform .12s;
+}
+
+    button:hover {
+        transform: translateY(-2px);
+    }
+
+    button:active {
+        transform: translateY(1px);
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+.answers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.yes {
+    background: var(--yes);
+    color: var(--button-text);
+    box-shadow: 0 3px 0 var(--yes-shadow);
+}
+
+.no,
+#teachForm button,
+#playAgain,
+#startGame {
+    background: var(--accent);
+    color: var(--button-text);
+    box-shadow: 0 3px 0 var(--accent-shadow);
+}
+
+/* Teachform and Play again */
+#teachForm {
+    display: flex;
+
+    gap: 10px;
+    margin-top: 18px;
+}
+
+    #teachForm[hidden],
+    #playAgain[hidden] {
+        display: none;
+    }
+
+#teachInput {
+    flex: 1;
+    font: 16px var(--font-body);
+    background: var(--background);
+    color: var(--ink);
+    border: 2px solid var(--shadow);
+    border-radius: 14px;
+    padding: 0 14px;
+    min-height: 46px;
+}
+
+#playAgain {
+    display: block;
+    margin: 16px auto 0;
+}
+/* progress dots and counter */
+#dots {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 5px;
+    margin: 24px 0 6px;
+}
+
+    #dots i {
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--shadow);
+        transition: background .3s, transform .3s;
+    }
+
+        #dots i.on {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+#counter {
+    text-align: center;
+    opacity: .6;
+    margin: 0;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+details {
+    margin-top: 14px;
+    font-size: 14px;
+    opacity: .7;
+}
+
+summary {
+    cursor: pointer;
+}
+
+/* confetti */
+#confetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+    #confetti span {
+        position: absolute;
+        top: -12px;
+        width: 10px;
+        height: 14px;
+        border-radius: 3px;
+        animation: fall 1.8s ease-in forwards;
+    }
+
+@keyframes fall {
+    to {
+        transform: translateY(600px) rotate(540deg);
+        opacity: 0;
+    }
+}
+#startGame {
+    display: block;
+    margin: 22px auto 0;
+    font-size: 20px;
+    padding: 14px 28px;
+}
+
+    /* make hidden actually hide things that have their own display */
+    .answers[hidden],
+    #startGame[hidden] {
+        display: none;
+    }
+/* turn off animations mode */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+    /* scoreboard */
+    .scoreboard {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+        margin: 0 0 20px;
+    }
+
+    .score {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--background);
+        border: 2px solid var(--shadow);
+        border-radius: 999px;
+        padding: 5px 6px 5px 16px;
+    }
+
+    .score-name {
+        font-family: var(--font-title);
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .score-num {
+        display: grid;
+        place-items: center;
+        min-width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--title);
+        color: var(--charcoal);
+        font-family: var(--font-title);
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .score-vs {
+        font-family: var(--font-title);
+        font-size: 14px;
+        opacity: .6;
+    }
+
+    /* little pop when a score goes up */
+    .bump {
+        animation: bump .4s ease-out;
+    }
+
+    @keyframes bump {
+        40% {
+            transform: scale(1.5);
+        }
+    }
